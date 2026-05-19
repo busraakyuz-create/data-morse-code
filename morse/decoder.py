@@ -1,9 +1,15 @@
-pass  # YOUR CODE HERE
+from morse.mapping import MORSE
+
+REVERSE_MORSE = {value: key for key, value in MORSE.items()}
 
 
-if __name__ == "__main__":
-    # Example usage for one word
-    pass  # YOUR CODE HERE
+def decode_word(word):
+    """Decode a single Morse word into text."""
+    letters = word.strip().split()
+    return "".join(REVERSE_MORSE[letter] for letter in letters)
 
-    # Example usage for one sentence
-    pass  # YOUR CODE HERE
+
+def decode(morse_text):
+    """Decode Morse code into text."""
+    words = morse_text.split("|")
+    return " ".join(decode_word(word) for word in words)
